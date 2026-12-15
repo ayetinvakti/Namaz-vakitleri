@@ -238,6 +238,14 @@
             margin-bottom: 4px;
         }
 
+        .kerahat-note {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            margin-top: 6px;
+            line-height: 1.4;
+            opacity: 0.85;
+        }
+
         .kerahat-timer {
             font-size: 1.3rem;
             font-weight: 700;
@@ -413,6 +421,7 @@
         <div class="kerahat-box">
             <div class="kerahat-subtitle" id="kerahat-title-text" data-i18n="kerahat_subtitle">Kerahat Vaktine Kalan Süre</div>
             <div class="kerahat-timer" id="kerahat-timer">00:00:00</div>
+            <div class="kerahat-note" data-i18n="kerahat_note">Süreler Diyanet'e göre yaklaşıktır.</div>
         </div>
     </div>
 
@@ -553,7 +562,12 @@
     // Resmi Diyanet tablosuyla bir sapma görürseniz yalnızca buradaki dakikaları düzeltin.
     const TUNE = { fajr: 0, sunrise: 0, dhuhr: 0, asr: 0, maghrib: 0, isha: 0 };
 
-    // Kerahat süreleri (dakika) - Diyanet: sabah ~40-50 dk, istiva ~10 dk, akşam ~40-50 dk
+    // Kerahat süreleri (dakika). KAYNAK: Diyanet İşleri Başkanlığı (İslam ve İhsan, "Kerahet Vakti Ne Demek?";
+    // el-Hidâye, I, 265-269; hadis: Müslim, Müsâfirîn, 293):
+    //  - güneşin doğmasından itibaren 40-50 dk,
+    //  - istiva: öğle vaktinin girmesine yaklaşık 10 dk kala, öğle girene kadar,
+    //  - güneşin batmasına 40-50 dk kala, akşam vakti girene kadar.
+    // Kaynak aralık verdiği için 45/10/45 (aralığın ortası) kullanılır; süreler yaklaşıktır (sayfada da belirtilir).
     const KERAHAT = { sunriseAfter: 45, dhuhrBefore: 10, maghribBefore: 45 };
 
     // ===================== DİL SÖZLÜĞÜ =====================
@@ -566,6 +580,7 @@
             next_prayer_title: "Sonraki Vakit",
             calculating: "Hesaplanıyor...",
             kerahat_subtitle: "Kerahat Vaktine Kalan Süre",
+            kerahat_note: "Süreler Diyanet'e göre yaklaşıktır (doğuştan sonra 40–50 dk, öğleden önce yaklaşık 10 dk, batıştan önce 40–50 dk); burada 45 / 10 / 45 dk esas alınır.",
             notif_btn: "Vakit Bildirimlerini Aç",
             notif_btn_on: "Bildirimler Açık ✓ (kapatmak için dokunun)",
             notif_note: "Bildirimler, uygulama kapalıyken de vakitlerde cihazınıza gönderilir.",
@@ -601,6 +616,7 @@
             next_prayer_title: "Next Prayer",
             calculating: "Calculating...",
             kerahat_subtitle: "Time Left for Makruh Time",
+            kerahat_note: "Durations are approximate, per Diyanet (40–50 min after sunrise, about 10 min before Dhuhr, 40–50 min before sunset); this page uses 45 / 10 / 45 min.",
             notif_btn: "Enable Prayer Notifications",
             notif_btn_on: "Notifications On ✓ (tap to turn off)",
             notif_note: "Notifications are also delivered to your device when the app is closed.",
@@ -636,6 +652,7 @@
             next_prayer_title: "الصلاة القادمة",
             calculating: "جاري الحساب...",
             kerahat_subtitle: "الوقت المتبقي للوقت المكروه",
+            kerahat_note: "المدد تقريبية وفق رئاسة الشؤون الدينية التركية (٤٠–٥٠ دقيقة بعد الشروق، ونحو ١٠ دقائق قبل الظهر، و٤٠–٥٠ دقيقة قبل الغروب)؛ ويعتمد الموقع ٤٥ / ١٠ / ٤٥ دقيقة.",
             notif_btn: "تفعيل إشعارات أوقات الصلاة",
             notif_btn_on: "الإشعارات مفعّلة ✓ (اضغط للإيقاف)",
             notif_note: "تصلك الإشعارات على جهازك حتى عندما يكون التطبيق مغلقًا.",
