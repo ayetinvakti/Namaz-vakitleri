@@ -1123,7 +1123,8 @@
                     subscription: sub.toJSON(),
                     city: state.apiCity,
                     mins: mins === null ? -1 : mins,
-                    lang: activeLang
+                    lang: activeLang,
+                    name: (localStorage.getItem('user_name') || '').slice(0, 20)
                 })
             });
             if (!res.ok) throw new Error('HTTP ' + res.status);
